@@ -1,0 +1,56 @@
+<section class="testimonials">
+  <div class="container">
+    <!-- Header Section -->
+    <div class="testimonials-header">
+      <div class="header-left">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text">OUR TESTIMONIAL</span>
+        </div>
+        <h2 class="testimonials-title">Building Success Stories, Building Trust.</h2>
+      </div>
+      <div class="header-right">
+        <p class="testimonials-description">
+          Maecenas ac nisi ante. Sed eget sem sit amet arcu laoreet cursus. Quisque non enim eget nulla viverra pharetra
+          in non lorem.
+        </p>
+      </div>
+    </div>
+
+    <!-- Testimonials Slider -->
+    <div class="testimonials-slider">
+      <div class="slide-group" *ngFor="let slideGroup of slideGroups; let slideIndex = index"
+        [class.active]="slideIndex === currentSlide"
+        [style.transform]="'translateX(' + ((slideIndex - currentSlide) * 100) + '%)'">
+        <div class="testimonial-card" *ngFor="let testimonial of slideGroup">
+          <div class="stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <div class="testimonial-content">
+            <p class="testimonial-quote">{{ testimonial.quote }}</p>
+            <div class="quote-icon">"</div>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <img [src]="testimonial.avatar" [alt]="testimonial.name" class="avatar-img">
+            </div>
+            <div class="author-info">
+              <h4 class="author-name">{{ testimonial.name }}</h4>
+              <p class="author-position">{{ testimonial.position }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Navigation Dots -->
+    <div class="slider-dots">
+      <span class="dot" *ngFor="let slideGroup of slideGroups; let i = index" [class.active]="i === currentSlide"
+        (click)="setCurrentSlide(i)"></span>
+    </div>
+  </div>
+</section>

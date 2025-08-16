@@ -1,0 +1,128 @@
+.features {
+  background-color: #1a1a1a;
+  padding: 5px 0;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.blueprint-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background-image: 
+    linear-gradient(90deg, transparent 0%, rgba(51, 51, 51, 0.1) 100%),
+    radial-gradient(circle at 20% 30%, rgba(51, 51, 51, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 80% 70%, rgba(51, 51, 51, 0.1) 2px, transparent 2px),
+    linear-gradient(0deg, rgba(51, 51, 51, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 51, 51, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 50px 50px, 50px 50px, 20px 20px, 20px 20px;
+  background-position: 0 0, 0 0, 25px 25px, 0 0, 0 0;
+  z-index: 1;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 40px 20px; 
+  padding-top: 10px;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FF9C00;
+}
+
+.feature-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: white;
+  text-align: center;
+}
+
+.feature-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #ccc;
+  text-align: center;
+  margin-bottom: 25px;
+  flex-grow: 1;
+}
+
+.feature-separator {
+  width: 40px;
+  height: 2px;
+  background-color: white;
+  margin: 0 auto;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .features {
+    padding: 60px 0;
+  }
+  
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  
+  .feature-card {
+    padding: 30px 15px;
+  }
+  
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+  
+  .feature-title {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+  
+  .feature-description {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .feature-card {
+    padding: 25px 15px;
+  }
+}

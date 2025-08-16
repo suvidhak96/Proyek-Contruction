@@ -1,0 +1,67 @@
+<section class="faq">
+  <div class="container">
+    <div class="faq-content">
+      <!-- Left Section - Visuals -->
+      <div class="faq-left">
+        <div class="faq-images">
+          <!-- Main portrait image -->
+          <div class="main-image">
+            <img src="https://askit.dextheme.net/proyek/wp-content/uploads/sites/7/2024/02/DJP7XET.jpg"
+              alt="Construction Worker" class="portrait-img">
+            <div class="image-icon">+</div>
+          </div>
+          <!-- Blueprint image with video popup -->
+          <div class="blueprint-image">
+            <!-- Blueprint/Architectural image -->
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=200&h=150&fit=crop"
+              alt="Construction Blueprint" class="blueprint-img">
+
+            <div class="video-content" data-video-player="[]"
+              data-video-setting="{&quot;videoVolume&quot;:&quot;horizontal&quot;,&quot;startVolume&quot;:0.8,&quot;videoType&quot;:&quot;iframe&quot;,&quot;videoClass&quot;:&quot;mfp-fade&quot;}">
+              <a class="ekit_icon_button glow-btn ekit-video-popup ekit-video-popup-btn"
+                href="https://www.youtube.com/embed/VhBl3dHT5SY?feature=oembed?playlist=VhBl3dHT5SY&amp;mute=0&amp;autoplay=0&amp;loop=no&amp;controls=0&amp;start=0&amp;end="
+                aria-label="video-popup">
+                <i aria-hidden="true" class="icon icon-play"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Section - FAQ -->
+      <div class="faq-right">
+        <div class="faq-header">
+          <div class="faq-badge">
+            <span class="badge-dot"></span>
+            <span class="badge-text">FAQ</span>
+          </div>
+          <h2 class="faq-title">Answers to Your Construction Queries.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item" *ngFor="let faq of faqs; let i = index">
+            <div class="faq-question" (click)="toggleFaq(i)">
+              <h3>{{ faq.question }}</h3>
+              <span class="faq-icon" [class.expanded]="faq.isExpanded">
+                {{ faq.isExpanded ? '▼' : '▶' }}
+              </span>
+            </div>
+            <div class="faq-answer" [class.expanded]="faq.isExpanded">
+              <p>{{ faq.answer }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-footer">
+          <p class="faq-description">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+          </p>
+          <button class="explore-more-btn">
+            Explore More →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
